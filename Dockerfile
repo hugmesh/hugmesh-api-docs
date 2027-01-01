@@ -5,9 +5,7 @@
 # /admin/docs. Casdoor-admin-role guarded by the host (defense in depth:
 # each service's springdoc /v3/api-docs is also ROLE_ADMIN-gated in prod).
 # Angular CLI 22 requires Node >= 24.15.
-# The build stage runs on the builder's own processor: what it makes (a jar or static
-# files) is the same for every architecture. Only the final stage is per platform.
-FROM --platform=$BUILDPLATFORM node:24-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
